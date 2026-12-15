@@ -27,8 +27,8 @@ export const heroContent: HeroContent = {
   name: 'Lincoln Diogo',
   avatarUrl: `${import.meta.env.BASE_URL}images/lincoln-avatar.jpg`,
   roleBadge: {
-    pt: 'Engenheiro de Software (Frontend) @ Single Software',
-    en: 'Software Engineer (Frontend) @ Single Software',
+    pt: 'Engenheiro de Software @ Single Software',
+    en: 'Software Engineer @ Single Software',
   },
   headline: {
     pt: 'Construindo interfaces escaláveis, reativas e sistemas de alta performance.',
@@ -157,6 +157,19 @@ export const spokenLanguages: SpokenLanguage[] = [
     },
     // Para trocar o nível, mude só o 'B2' abaixo (ex.: 'C1'): selo e barra acompanham.
     ...cefrLevel('B2'),
+    accent: 'sky',
+  },
+  {
+    id: 'es',
+    name: {
+      pt: 'Espanhol',
+      en: 'Spanish',
+    },
+    level: {
+      pt: 'Básico',
+      en: 'Basic',
+    },
+    percentage: 33,
     accent: 'sky',
   },
 ];
@@ -312,19 +325,19 @@ export const portfolioProjects: PortfolioProject[] = [
       en: 'High-performance multi-brand frontend architecture and administrative Backoffice featuring an integrated AI operator Chatbot and end-to-end i18n.',
     },
     description: {
-      pt: 'Liderança front-end do ecossistema administrativo (gestão, operação e relatórios) e interfaces white-label para múltiplas marcas, incluindo idealização e entrega de assistente com IA para consultas e ações via linguagem natural.',
-      en: 'Frontend leadership for administrative Backoffice modules (management, operations, reporting) and multi-brand user interfaces, including conceiving and shipping a natural-language AI assistant for operators.',
+      pt: 'Atuação no front-end do Backoffice administrativo (gestão, operação e relatórios) e das interfaces white-label para múltiplas marcas, incluindo a participação na idealização e no desenvolvimento de um assistente com IA para consultas e ações via linguagem natural.',
+      en: 'Frontend work on the administrative Backoffice (management, operations, reporting) and multi-brand user interfaces, including contributing to the design and development of a natural-language AI assistant for operators.',
     },
     deliverables: {
       pt: [
-        'Idealização e implementação de Chatbot com IA integrado ao Backoffice para consultas contextuais e parametrizações via linguagem natural.',
-        'Internacionalização (i18n) ponta a ponta para Inglês e Espanhol visando expansão internacional.',
-        'Padronização arquitetural e componentização modular de alta reusabilidade.',
+        'Participação na idealização e no desenvolvimento de um Chatbot com IA integrado ao Backoffice para consultas contextuais e alterações via linguagem natural.',
+        'Participação na internacionalização (i18n) do Backoffice para Inglês e Espanhol, preparando a plataforma para novos mercados.',
+        'Componentização modular e reutilizável, alinhada aos padrões arquiteturais da plataforma.',
       ],
       en: [
-        'Spearheaded an AI-powered Backoffice Chatbot enabling contextual queries and configuration actions via natural language.',
-        'Implemented end-to-end internationalization (i18n) for English and Spanish markets.',
-        'Standardized modular component libraries ensuring high code reusability and clean architecture.',
+        'Contributed to the design and development of an AI-powered Backoffice Chatbot for contextual queries and configuration changes via natural language.',
+        'Contributed to internationalizing (i18n) the Backoffice for English and Spanish, preparing the platform for new markets.',
+        'Modular, reusable components aligned with the platform\'s architectural standards.',
       ],
     },
     technologies: ['TypeScript', 'Tailwind CSS', 'Vue.js 3', 'Nuxt.js', 'Pinia', 'PrimeVue', 'Vuetify', 'AI / LLMs', 'i18n'],
@@ -404,8 +417,8 @@ export const experienceItems: ExperienceItem[] = [
   {
     id: 'single-software',
     role: {
-      pt: 'Engenheiro de Software (Frontend)',
-      en: 'Software Engineer (Frontend)',
+      pt: 'Engenheiro de Software',
+      en: 'Software Engineer',
     },
     company: 'Single Software',
     period: {
@@ -415,16 +428,16 @@ export const experienceItems: ExperienceItem[] = [
     location: 'Campina Grande, PB',
     highlights: {
       pt: [
-        'Desenvolvimento e evolução da arquitetura frontend de plataforma white-label de alta performance utilizando Vue.js 3, Nuxt.js, TypeScript, Pinia e Tailwind CSS.',
-        'Liderança do desenvolvimento frontend do Backoffice administrativo (gestão, operação e relatórios) e aplicações voltadas aos usuários finais para múltiplas marcas.',
-        'Idealização e implementação de Chatbot com Inteligência Artificial integrado ao Backoffice para consultas contextuais e ações via linguagem natural.',
-        'Condução da internacionalização (i18n) para Inglês e Espanhol e padronização de bibliotecas de componentes com PrimeVue e Vuetify.',
+        'Desenvolvimento e evolução do front-end de uma plataforma white-label para diferentes clientes e marcas, com Vue.js 3, Nuxt.js, TypeScript, Pinia e Tailwind CSS.',
+        'Atuação principal no front-end do Backoffice administrativo (gestão, operação e relatórios) e também nas aplicações voltadas aos clientes finais.',
+        'Participação na idealização e no desenvolvimento de um Chatbot com Inteligência Artificial integrado ao Backoffice, para consultas e alterações via linguagem natural.',
+        'Participação na internacionalização (i18n) do Backoffice para Inglês e Espanhol, e evolução de componentes com PrimeVue e Vuetify.',
       ],
       en: [
-        'Develop and scale frontend architecture for high-performance white-label platforms using Vue.js 3, Nuxt.js, TypeScript, Pinia, and Tailwind CSS.',
-        'Lead frontend development for the administrative Backoffice platform and user-facing interfaces across multiple client brands.',
-        'Spearheaded an AI-powered Chatbot integrated into the Backoffice for natural-language queries and administrative actions.',
-        'Implemented end-to-end internationalization (i18n) for English and Spanish and standardized component libraries with PrimeVue and Vuetify.',
+        'Build and evolve the frontend of a white-label platform for multiple clients and brands using Vue.js 3, Nuxt.js, TypeScript, Pinia, and Tailwind CSS.',
+        'Work mainly on the administrative Backoffice frontend (management, operations, reporting) and also on customer-facing applications.',
+        'Contributed to the design and development of an AI-powered Chatbot integrated into the Backoffice for natural-language queries and changes.',
+        'Contributed to internationalizing (i18n) the Backoffice for English and Spanish, and evolved components with PrimeVue and Vuetify.',
       ],
     },
     technologies: ['TypeScript', 'Tailwind CSS', 'Vue.js 3', 'Nuxt.js', 'Pinia', 'AI / LLMs', 'i18n'],
@@ -432,8 +445,8 @@ export const experienceItems: ExperienceItem[] = [
   {
     id: 'smn-tecnologia',
     role: {
-      pt: 'Desenvolvedor Fullstack',
-      en: 'Fullstack Developer',
+      pt: 'Estagiário → Desenvolvedor de Software',
+      en: 'Intern → Software Developer',
     },
     company: 'SMN Tecnologia da Informação',
     period: {
@@ -443,12 +456,14 @@ export const experienceItems: ExperienceItem[] = [
     location: 'Campina Grande, PB',
     highlights: {
       pt: [
+        'Estágio de jan. a out. de 2025, seguido do cargo de Software Developer de out. a nov. de 2025.',
         'Desenvolvimento full stack para sistema corporativo de gestão educacional (portais de professores/alunos, controle de acesso, agendamento e relatórios) com TypeScript, C#, .NET / ASP.NET e SQL Server.',
         'Projeto e otimização de APIs REST para integração contínua entre módulos, reduzindo latência e garantindo consistência de dados.',
         'Criação de dashboards operacionais interativos com foco em UX e visualização clara de KPIs.',
         'Atuação ativa em sprints ágeis, code reviews, refatoração contínua e Clean Code com Git.',
       ],
       en: [
+        'Internship from Jan. to Oct. 2025, followed by the Software Developer role from Oct. to Nov. 2025.',
         'Engineered fullstack features for an enterprise educational management system using TypeScript, C#, .NET / ASP.NET, and SQL Server.',
         'Designed and optimized high-throughput RESTful APIs for inter-module integration, reducing internal processing latency.',
         'Created interactive operational dashboards and intuitive UX workflows for KPI visualization.',
@@ -529,7 +544,7 @@ export const uiLabels: Record<Language, UILabels> = {
       techStackLabel: 'Domínio Técnico',
       languagesLabel: 'Proficiência em Idiomas',
       languagesFootnote:
-        'Vivência diária com documentação técnica em inglês e liderança de internacionalização (i18n) em produtos multi-idioma.',
+        'Vivência diária com documentação técnica em inglês e participação na internacionalização (i18n) de produtos multi-idioma.',
       activeFilterHint: 'Filtro ativo',
     },
     projects: {
@@ -609,7 +624,7 @@ export const uiLabels: Record<Language, UILabels> = {
       techStackLabel: 'Technical Mastery',
       languagesLabel: 'Language Proficiency',
       languagesFootnote:
-        'Daily experience reading/writing technical documentation in English and leading end-to-end i18n in multi-language products.',
+        'Daily experience reading/writing technical documentation in English and contributing to i18n in multi-language products.',
       activeFilterHint: 'Active filter',
     },
     projects: {

@@ -89,7 +89,7 @@ describe('App End-to-End Portfolio Experience', () => {
     });
 
     expect(
-      screen.getByText(/Software Engineer \(Frontend\) @ Single Software/i)
+      screen.getByText(/Software Engineer @ Single Software/i)
     ).toBeInTheDocument();
     expect(screen.getByText('B2 · Upper Intermediate')).toBeInTheDocument();
   });
