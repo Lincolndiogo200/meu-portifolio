@@ -24,9 +24,9 @@ import {
 } from '../../utils/cameraScrollMath';
 import { LincolnAvatar3D } from './LincolnAvatar3D';
 import { RubberDuck3D } from './RubberDuck3D';
+import { portalProgress } from './portalProgress';
 
 interface RoomEnvironment3DProps {
-  scrollProgress: number;
   isDark: boolean;
   onLoaded?: () => void;
 }
@@ -290,12 +290,12 @@ function createPortfolioPreviewTexture(onImageLoaded?: () => void): Texture {
 
     ctx.fillStyle = '#f4f4f5';
     ctx.font = '600 24px "Inter", sans-serif';
-    ctx.fillText('Senior Frontend Engineer & Creative Developer', 48, heroY + 130);
+    ctx.fillText('Engenheiro de Software · Frontend & Fullstack', 48, heroY + 130);
 
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '15px "Inter", sans-serif';
     ctx.fillText(
-      'Especialista em React, TypeScript, Three.js, WebGL e arquitetura moderna de aplicações.',
+      'React, TypeScript e Node.js: produtos reais, do banco de dados à interface.',
       48,
       heroY + 162
     );
@@ -344,10 +344,10 @@ function createPortfolioPreviewTexture(onImageLoaded?: () => void): Texture {
     const badges = [
       { name: 'React 19', bg: '#0284c7' },
       { name: 'TypeScript', bg: '#2563eb' },
-      { name: 'Three.js / WebGL', bg: '#d97706' },
-      { name: 'Next.js', bg: '#3f3f46' },
+      { name: 'Node.js', bg: '#16a34a' },
+      { name: 'PostgreSQL', bg: '#3f3f46' },
       { name: 'Tailwind CSS', bg: '#0284c7' },
-      { name: 'Vitest / TDD', bg: '#16a34a' },
+      { name: 'Docker', bg: '#d97706' },
     ];
 
     let badgeX = 72;
@@ -383,12 +383,12 @@ function createPortfolioPreviewTexture(onImageLoaded?: () => void): Texture {
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 20px "Inter", sans-serif';
-    ctx.fillText('Workspace 3D Interativo', 536, bentoY + 70);
+    ctx.fillText('MoveFácil', 536, bentoY + 70);
 
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '14px "Inter", sans-serif';
-    ctx.fillText('Experiência imersiva 3D com Three.js e React.', 536, bentoY + 106);
-    ctx.fillText('Navegação orbital e portal dimensional para portfólio.', 536, bentoY + 130);
+    ctx.fillText('Encomendas entre 4 cidades da Paraíba,', 536, bentoY + 106);
+    ctx.fillText('em produção com clientes reais.', 536, bentoY + 130);
 
     ctx.fillStyle = '#27272a';
     ctx.beginPath();
@@ -396,7 +396,7 @@ function createPortfolioPreviewTexture(onImageLoaded?: () => void): Texture {
     ctx.fill();
     ctx.fillStyle = '#38bdf8';
     ctx.font = 'bold 13px "Inter", sans-serif';
-    ctx.fillText('✦ Explorar Projeto', 572, bentoY + 192);
+    ctx.fillText('✦ Ver Projeto', 572, bentoY + 192);
 
     // Section 2 Header (revealed as visitor zooms and scrolls)
     const projectsY = bentoY + 285;
@@ -406,11 +406,11 @@ function createPortfolioPreviewTexture(onImageLoaded?: () => void): Texture {
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 28px "Inter", sans-serif';
-    ctx.fillText('Trabalhos Selecionados & Casos Reais', 48, projectsY + 68);
+    ctx.fillText('Projetos & Cases de Engenharia', 48, projectsY + 68);
 
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '14px "Inter", sans-serif';
-    ctx.fillText('Aplicações web completas, interfaces de alto desempenho e gráficos 3D.', 48, projectsY + 98);
+    ctx.fillText('Produtos que eu construí de ponta a ponta e cases das empresas.', 48, projectsY + 98);
 
     // Project Cards
     const cardAY = projectsY + 115;
@@ -425,18 +425,18 @@ function createPortfolioPreviewTexture(onImageLoaded?: () => void): Texture {
 
     ctx.fillStyle = '#38bdf8';
     ctx.font = 'bold 12px "JetBrains Mono", monospace';
-    ctx.fillText('FINTECH & SAAS', 72, cardAY + 34);
+    ctx.fillText('PRODUTO PRÓPRIO · SAAS', 72, cardAY + 34);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 19px "Inter", sans-serif';
-    ctx.fillText('Plataforma Financeira Inteligente', 72, cardAY + 64);
+    ctx.fillText('Agendê', 72, cardAY + 64);
 
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '13px "Inter", sans-serif';
-    ctx.fillText('Dashboard analítico em tempo real com gráficos interativos,', 72, cardAY + 95);
-    ctx.fillText('alta escalabilidade e testes end-to-end automatizados.', 72, cardAY + 118);
+    ctx.fillText('Agendamentos white-label para salões,', 72, cardAY + 95);
+    ctx.fillText('barbearias, quadras e afins.', 72, cardAY + 118);
 
-    const projBadgesA = ['React', 'TypeScript', 'Tailwind', 'Next.js'];
+    const projBadgesA = ['React', 'Node.js', 'Prisma', 'PWA'];
     let pbx = 72;
     projBadgesA.forEach((b) => {
       ctx.fillStyle = '#27272a';
@@ -460,18 +460,18 @@ function createPortfolioPreviewTexture(onImageLoaded?: () => void): Texture {
 
     ctx.fillStyle = '#10b981';
     ctx.font = 'bold 12px "JetBrains Mono", monospace';
-    ctx.fillText('3D & CREATIVE WEB', 536, cardAY + 34);
+    ctx.fillText('PROJETO PESSOAL · OPEN FINANCE', 536, cardAY + 34);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 19px "Inter", sans-serif';
-    ctx.fillText('E-Commerce Imersivo 3D', 536, cardAY + 64);
+    ctx.fillText('Trickle', 536, cardAY + 64);
 
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '13px "Inter", sans-serif';
-    ctx.fillText('Showroom tridimensional em WebGL com customização de', 536, cardAY + 95);
-    ctx.fillText('produtos em tempo real e iluminação com PBR shader.', 536, cardAY + 118);
+    ctx.fillText('Controle financeiro pessoal: veja pra', 536, cardAY + 95);
+    ctx.fillText('onde seu dinheiro escorre.', 536, cardAY + 118);
 
-    const projBadgesB = ['Three.js', 'WebGL', 'Zustand', 'GLSL'];
+    const projBadgesB = ['React', 'Express', 'Postgres', 'Docker'];
     let pbxB = 536;
     projBadgesB.forEach((b) => {
       ctx.fillStyle = '#27272a';
@@ -726,8 +726,7 @@ const ROOM_MESH_NAMES = [
   'shelf',
 ] as const;
 
-export const RoomEnvironment3D: React.FC<RoomEnvironment3DProps> = ({
-  scrollProgress,
+const RoomEnvironment3DInner: React.FC<RoomEnvironment3DProps> = ({
   isDark: _isDark,
   onLoaded,
 }) => {
@@ -927,6 +926,7 @@ export const RoomEnvironment3D: React.FC<RoomEnvironment3DProps> = ({
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
+    const scrollProgress = portalProgress.current;
     if (dropStartTimeRef.current === null) {
       dropStartTimeRef.current = t;
     }
@@ -1137,7 +1137,6 @@ export const RoomEnvironment3D: React.FC<RoomEnvironment3DProps> = ({
       </group>
 
       <LincolnAvatar3D
-        scrollProgress={scrollProgress}
         onRightHandBoneReady={(bone) => {
           rightHandBoneRef.current = bone;
         }}
@@ -1148,3 +1147,6 @@ export const RoomEnvironment3D: React.FC<RoomEnvironment3DProps> = ({
     </group>
   );
 };
+
+export const RoomEnvironment3D = React.memo(RoomEnvironment3DInner);
+RoomEnvironment3D.displayName = 'RoomEnvironment3D';

@@ -49,8 +49,8 @@ describe('App End-to-End Portfolio Experience', () => {
     });
 
     expect(screen.queryAllByTestId('project-skeleton-card')).toHaveLength(0);
-    expect(screen.getByText(/Strategy & Monte Carlo Analytics Engine/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Planify — Gestão Estratégica/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/MoveFácil — Gestão de Encomendas/i)).toBeInTheDocument();
+    expect(screen.queryByText(/AquaProduce — Plataforma Institucional/i)).not.toBeInTheDocument();
   });
 
   it('opens Command Palette via Ctrl+K, filters commands, and toggles theme', () => {

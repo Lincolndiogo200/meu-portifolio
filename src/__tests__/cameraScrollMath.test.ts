@@ -79,13 +79,13 @@ describe('cameraScrollMath', () => {
     expect(zooming.screenOverlayOpacity).toBe(0);
     expect(zooming.monitorZoomScale).toBeGreaterThan(1);
 
-    const inside = computePortalTransitionState(0.92);
+    const inside = computePortalTransitionState(0.95);
     expect(inside.isInsideMonitor).toBe(true);
     expect(inside.hudOpacity).toBe(0);
     expect(inside.screenOverlayOpacity).toBeGreaterThan(0.5);
   });
 
-  it('maintains grounded room and slides chair and avatar aside as scroll approaches monitor', () => {
+  it('keeps the room grounded and Lincoln seated at the desk while the camera zooms', () => {
     const startRoom = computeRoomTransform(0);
     expect(startRoom.roomPosition).toEqual([2, 0, 0]);
     expect(startRoom.roomRotationY).toBeCloseTo(-2.3, 3);
@@ -94,7 +94,12 @@ describe('cameraScrollMath', () => {
     const endRoom = computeRoomTransform(1);
     expect(endRoom.roomPosition[0]).toBeCloseTo(2.0, 2);
     expect(endRoom.roomRotationY).toBeCloseTo(-2.3, 3);
-    expect(endRoom.chairSlideOffset).toBeGreaterThan(1.5);
+    expect(endRoom.chairSlideOffset).toBe(0);
+    expect(endRoom.chairRotationY).toBe(0);
+
+    const midway = computePortalTransitionState(0.9);
+    expect(midway.isInsideMonitor).toBe(false);
+    expect(computePortalTransitionState(0.94).canvasOpacity).toBe(0);
   });
 
   it('animates avatar dropping from above onto the chair with impact bounce and settles', () => {

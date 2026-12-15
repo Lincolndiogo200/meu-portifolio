@@ -16,6 +16,7 @@ import {
 } from 'three';
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { computeRoomTransform } from '../../utils/cameraScrollMath';
+import { portalProgress } from './portalProgress';
 
 export const BODY_MODEL_PATH = `${import.meta.env.BASE_URL}assets/models/avatar.glb`;
 export const HEAD_MODEL_PATH = `${import.meta.env.BASE_URL}models/lincoln-avatar.glb`;
@@ -24,7 +25,6 @@ useGLTF.preload(BODY_MODEL_PATH);
 useGLTF.preload(HEAD_MODEL_PATH);
 
 interface LincolnAvatar3DProps {
-  scrollProgress?: number;
   onRightHandBoneReady?: (bone: Bone | null) => void;
   onSwivelChange?: (swivelY: number) => void;
 }
@@ -34,7 +34,6 @@ interface LincolnAvatar3DProps {
 const AVATAR_FACING_ROTATION = Math.PI / 2;
 
 export const LincolnAvatar3D: React.FC<LincolnAvatar3DProps> = ({
-  scrollProgress = 0,
   onRightHandBoneReady,
   onSwivelChange,
 }) => {
@@ -216,7 +215,7 @@ export const LincolnAvatar3D: React.FC<LincolnAvatar3DProps> = ({
     // With AVATAR_FACING_ROTATION (Math.PI / 2):
     // Character sits facing forward looking straight at the monitor screens!
     // On scroll: slides back & rotates in lockstep with the chair.
-    const roomTransform = computeRoomTransform(scrollProgress);
+    const roomTransform = computeRoomTransform(portalProgress.current);
 
     if (rootGroupRef.current) {
       rootGroupRef.current.position.set(

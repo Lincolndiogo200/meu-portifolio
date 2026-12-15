@@ -81,6 +81,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'PrimeVue' },
       { name: 'Vuetify' },
       { name: 'HTML5/CSS3' },
+      { name: 'PWA' },
     ],
   },
   {
@@ -90,7 +91,9 @@ export const skillGroups: SkillGroup[] = [
       en: 'Backend & Databases',
     },
     skills: [
-      { name: 'Node.js' },
+      { name: 'Node.js', featured: true },
+      { name: 'Express' },
+      { name: 'Prisma' },
       { name: 'C#' },
       { name: '.NET / ASP.NET' },
       { name: 'PostgreSQL' },
@@ -147,6 +150,141 @@ export const spokenLanguages: SpokenLanguage[] = [
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    id: 'movefacil',
+    title: {
+      pt: 'MoveFácil — Gestão de Encomendas Intermunicipais',
+      en: 'MoveFácil — Intercity Parcel Logistics Platform',
+    },
+    contextTag: {
+      pt: 'Produto próprio · Em produção',
+      en: 'Own product · In production',
+    },
+    status: {
+      pt: 'Em uso por clientes reais',
+      en: 'Used daily by real customers',
+    },
+    statusTone: 'live',
+    isFeatured: true,
+    categories: ['fullstack'],
+    summary: {
+      pt: 'Sistema que tirou do WhatsApp e das planilhas a operação de coletas, despachos e viagens de encomendas entre João Pessoa, Campina Grande, Patos e Sousa.',
+      en: 'System that moved the pickup, dispatch and trip operation of a parcel carrier off WhatsApp and spreadsheets, across four cities in Paraíba, Brazil.',
+    },
+    description: {
+      pt: 'A operação controlava coletas, despachos e viagens por mensagens e planilhas, sem histórico confiável. Construí o MoveFácil de ponta a ponta: um app web instalável (PWA) mobile-first para motoristas e atendentes, e um painel desktop para a gestão. Cada encomenda tem um histórico de status compartilhado entre as 4 unidades, do registro até a entrega, e o sistema roda em produção com clientes reais.',
+      en: 'The carrier tracked pickups, dispatches and trips through chat messages and spreadsheets, with no reliable history. I built MoveFácil end to end: an installable mobile-first web app (PWA) for drivers and front-desk staff, plus a desktop dashboard for management. Every parcel has a status history shared across all four branches, from registration to delivery, and the system runs in production with real customers.',
+    },
+    deliverables: {
+      pt: [
+        'Registro de coletas externas e despachos na unidade, com atribuição de motoristas ou terceiros e definição de quem paga o frete.',
+        'Saídas em lote entre unidades (viagens), rastreio da encomenda e histórico diário de movimentações.',
+        'Recibos em PDF, relatório de coletas e notificações push e por e-mail para a equipe.',
+        'API REST com autenticação por perfil (admin, equipe, motorista), validação com Zod e banco PostgreSQL via Prisma.',
+        'Deploy com front na Vercel, API em VPS com Docker, ambiente de staging separado e CI no GitHub Actions.',
+      ],
+      en: [
+        'Field pickups and in-branch dispatch registration, with driver / third-party assignment and freight payer selection.',
+        'Batch departures between branches (trips), parcel tracking and a daily movement history.',
+        'PDF receipts, pickup reports, and push and email notifications for the team.',
+        'REST API with role-based auth (admin, staff, driver), Zod validation and PostgreSQL through Prisma.',
+        'Front end on Vercel, API on a Docker VPS, a separate staging environment and GitHub Actions CI.',
+      ],
+    },
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Docker', 'PWA'],
+    liveUrl: 'https://www.movefacil.com',
+    videoUrl: 'videos/movefacil.mp4',
+  },
+  {
+    id: 'agende',
+    title: {
+      pt: 'Agendê — SaaS de Agendamentos White-Label',
+      en: 'Agendê — White-Label Booking SaaS',
+    },
+    contextTag: {
+      pt: 'Produto próprio · SaaS',
+      en: 'Own product · SaaS',
+    },
+    status: {
+      pt: 'Em desenvolvimento',
+      en: 'In development',
+    },
+    statusTone: 'building',
+    isFeatured: true,
+    categories: ['fullstack'],
+    summary: {
+      pt: 'Agendamentos, atendimentos e caixa para salões, barbearias, manicures, lava-jatos, quadras e afins, com a marca de cada negócio.',
+      en: 'Bookings, appointments and cash flow for salons, barbershops, nail studios, car washes, sports courts and similar businesses, each under its own brand.',
+    },
+    description: {
+      pt: 'O banco não é "de barbearia": é um núcleo genérico de horário marcado (recurso, serviço com variações, plano e horário de funcionamento) e perfis de segmento que criam cada negócio já configurado. Cada prestador ganha uma página de agendamento com a própria marca, instalável como app no celular, e um painel para tocar a agenda do dia.',
+      en: 'The data model is not tied to barbershops: it is a generic scheduling core (resource, service with variations, plan and opening hours) plus segment profiles that spin up each business pre-configured. Every provider gets a branded booking page that installs as a phone app, and a dashboard to run the day.',
+    },
+    deliverables: {
+      pt: [
+        'Backoffice para cadastrar prestadores em 3 etapas, checklist de ativação e convite enviado pelo WhatsApp do dono.',
+        'Página pública de agendamento: serviço, variação, profissional, dia e horário; área do cliente para remarcar e cancelar.',
+        'Motor de horários livres com testes automatizados e regras por prestador (intervalo, antecedência, janela, cancelamento).',
+        'Agenda por profissional ou recurso com encaixes, bloqueios e lembretes prontos para enviar no WhatsApp.',
+        'PWA por prestador com manifesto gerado pela API, QR code e cartaz A4 para divulgação.',
+        'Monorepo com Turborepo e pnpm: API em Express 5, Prisma, esquemas Zod compartilhados entre front e back e CI.',
+      ],
+      en: [
+        'Back office to onboard providers in 3 steps, with an activation checklist and an invite sent to the owner on WhatsApp.',
+        'Public booking page: service, variation, professional, day and time; customer area to reschedule and cancel.',
+        'Free-slot engine covered by automated tests, with per-provider rules (interval, lead time, booking window, cancellation).',
+        'Calendar by professional or resource with walk-ins, blocks and ready-to-send WhatsApp reminders.',
+        'Per-provider PWA with an API-generated manifest, QR code and printable A4 poster.',
+        'Turborepo + pnpm monorepo: Express 5 API, Prisma, and Zod schemas shared by front end and back end, with CI.',
+      ],
+    },
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Docker', 'PWA'],
+    videoUrl: 'videos/agende.mp4',
+  },
+  {
+    id: 'trickle',
+    title: {
+      pt: 'Trickle — Controle Financeiro Pessoal',
+      en: 'Trickle — Personal Finance Tracker',
+    },
+    contextTag: {
+      pt: 'Projeto pessoal · Open Finance',
+      en: 'Personal project · Open Finance',
+    },
+    status: {
+      pt: 'Em uso no meu dia a dia',
+      en: 'Used in my daily life',
+    },
+    statusTone: 'personal',
+    isFeatured: true,
+    categories: ['fullstack', 'ai-data'],
+    summary: {
+      pt: 'Veja pra onde seu dinheiro escorre: as transações dos bancos chegam sozinhas, se categorizam por regras e viram uma visão mensal de quanto foi gasto e quanto sobrou.',
+      en: 'See where your money trickles away: bank transactions arrive automatically, get categorized by rules and turn into a monthly view of what was spent and what is left.',
+    },
+    description: {
+      pt: 'Nasceu de uma dor minha: saber quanto gastei e com o quê sem abrir o app do banco nem planilha. O Trickle se conecta aos bancos via Open Finance (Pluggy), sincroniza as contas e o cartão automaticamente e separa o que é gasto de verdade do que é só transferência entre contas próprias. Roda self-hosted em Docker num Raspberry Pi.',
+      en: 'It started from my own problem: knowing how much I spent and on what without opening a bank app or a spreadsheet. Trickle connects to banks through Open Finance (Pluggy), syncs accounts and credit cards automatically and separates real spending from transfers between my own accounts. It is self-hosted with Docker on a Raspberry Pi.',
+    },
+    deliverables: {
+      pt: [
+        'Sincronização automática de conta corrente e cartão (Nubank, Inter e outros bancos) via Pluggy.',
+        'Categorização por regras e detecção de transferências entre contas próprias e pagamento de fatura.',
+        'Visão mensal com gasto por categoria, sobra do mês e fatura do cartão separada.',
+        'Compras avisadas na hora pelo Atalhos do iPhone (Apple Pay) e conciliadas com a transação real do banco.',
+        'Espelhamento opcional para Google Sheets, notificações push e login com senha em Argon2.',
+      ],
+      en: [
+        'Automatic sync of checking accounts and credit cards (Nubank, Inter and other banks) through Pluggy.',
+        'Rule-based categorization and detection of transfers between own accounts and card bill payments.',
+        'Monthly overview with spending by category, money left and a separate credit card bill.',
+        'Purchases reported instantly from iPhone Shortcuts (Apple Pay) and reconciled with the real bank transaction.',
+        'Optional mirroring to Google Sheets, push notifications and Argon2 password login.',
+      ],
+    },
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'PWA'],
+    videoUrl: 'videos/trickle.mp4',
+  },
+  {
     id: 'whitelabel-ai-backoffice',
     title: {
       pt: 'Plataforma White-Label & AI Backoffice Chatbot',
@@ -181,40 +319,6 @@ export const portfolioProjects: PortfolioProject[] = [
     isEnterpriseCase: true,
   },
   {
-    id: 'planify-workspace',
-    title: {
-      pt: 'Planify — Gestão Estratégica & Kanban',
-      en: 'Planify — Strategic Task & Kanban Workspace',
-    },
-    contextTag: {
-      pt: 'Projeto Autoral · Web App',
-      en: 'Personal Project · Web App',
-    },
-    categories: ['frontend', 'fullstack'],
-    summary: {
-      pt: 'Aplicação reativa de produtividade para organização de planos e metas com quadros Kanban drag-and-drop e métricas em tempo real.',
-      en: 'Reactive productivity workspace for strategic planning featuring interactive drag-and-drop Kanban boards and real-time completion metrics.',
-    },
-    description: {
-      pt: 'Construído com foco em fluidez de interação no front-end, tipagem estrita em TypeScript, persistência relacional e experiência mobile-first.',
-      en: 'Engineered with fluid frontend micro-interactions, strict TypeScript safety, relational persistence, and a mobile-first layout.',
-    },
-    deliverables: {
-      pt: [
-        'Quadro Kanban interativo com movimentação fluida e feedback visual imediato.',
-        'Painel de métricas automáticas de conclusão de tarefas e acompanhamento de metas.',
-        'Interface minimalista e responsiva com React, TypeScript e Tailwind CSS.',
-      ],
-      en: [
-        'Interactive Kanban board with smooth drag-and-drop and instant visual feedback.',
-        'Automated productivity metrics and goal-tracking dashboard.',
-        'Minimalist, responsive UI built with React, TypeScript, and Tailwind CSS.',
-      ],
-    },
-    technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Clean Code'],
-    repoUrl: 'https://github.com/Lincolndiogo200',
-  },
-  {
     id: 'enterprise-edu-erp',
     title: {
       pt: 'Sistema Corporativo de Gestão Educacional & KPIs',
@@ -247,74 +351,6 @@ export const portfolioProjects: PortfolioProject[] = [
     },
     technologies: ['TypeScript', 'C#', '.NET / ASP.NET', 'SQL Server', 'RESTful APIs', 'Git', 'Agile / Scrum'],
     isEnterpriseCase: true,
-  },
-  {
-    id: 'meu-funcionario-portal',
-    title: {
-      pt: 'Meu Funcionário — Portal RH & Autosserviço',
-      en: 'Meu Funcionário — HR Self-Service Portal',
-    },
-    contextTag: {
-      pt: 'Aplicação Front-End · React + TS',
-      en: 'Frontend Application · React + TS',
-    },
-    categories: ['frontend'],
-    summary: {
-      pt: 'Portal web em React + TypeScript para autosserviço de colaboradores, fluxo de férias/atestados e visualização integrada de documentos.',
-      en: 'React + TypeScript self-service employee portal streamlining leave workflows, payslip viewing, and HR communication.',
-    },
-    description: {
-      pt: 'Interface limpa e acessível projetada para simplificar rotinas de RH com estados de carregamento claros, validação tipada e consumo de APIs REST.',
-      en: 'Clean, accessible interface designed to simplify HR operations with clear loading states, typed validation, and REST API integration.',
-    },
-    deliverables: {
-      pt: [
-        'Fluxo digital completo de solicitação e acompanhamento de férias e documentos.',
-        'Visualização integrada de holerites e comprovantes diretamente no navegador.',
-        'Componentização reutilizável em React + TypeScript + Tailwind CSS.',
-      ],
-      en: [
-        'End-to-end digital request and approval tracking for employee leave and documents.',
-        'Integrated in-browser PDF payslip and document viewer.',
-        'Reusable component architecture in React, TypeScript, and Tailwind CSS.',
-      ],
-    },
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'RESTful APIs', 'HTML5/CSS3'],
-    repoUrl: 'https://github.com/Lincolndiogo200',
-  },
-  {
-    id: 'bet-strategy-simulator',
-    title: {
-      pt: 'Strategy & Monte Carlo Analytics Engine',
-      en: 'Strategy & Monte Carlo Analytics Engine',
-    },
-    contextTag: {
-      pt: 'Simulação & Dados · TS + Node',
-      en: 'Simulation & Data · TS + Node',
-    },
-    categories: ['ai-data', 'fullstack'],
-    summary: {
-      pt: 'Motor algorítmico em TypeScript e Node.js para simulação de milhares de cenários probabilísticos, métricas de variância e exportação analítica.',
-      en: 'TypeScript & Node.js algorithmic engine simulating thousands of concurrent probability scenarios with variance analytics and data export.',
-    },
-    description: {
-      pt: 'Ambiente containerizado com Docker para validação estatística rápida, expondo endpoints REST otimizados e visualizações gráficas de desempenho.',
-      en: 'Dockerized statistical validation engine exposing high-throughput REST endpoints and interactive profitability/variance visualizations.',
-    },
-    deliverables: {
-      pt: [
-        'Execução concorrente de simulações Monte Carlo com análise de desvio padrão.',
-        'Exportação estruturada de resultados em CSV e JSON.',
-        'Empacotamento reproduzível com Docker e arquitetura modular.',
-      ],
-      en: [
-        'Concurrent Monte Carlo simulation runner with standard-deviation analysis.',
-        'Structured CSV and JSON analytical dataset export.',
-        'Reproducible Docker containerization and modular TypeScript architecture.',
-      ],
-    },
-    technologies: ['TypeScript', 'Node.js', 'Docker', 'RESTful APIs', 'Clean Code'],
-    repoUrl: 'https://github.com/Lincolndiogo200',
   },
   {
     id: 'aquaproduce-web',
@@ -485,7 +521,7 @@ export const uiLabels: Record<Language, UILabels> = {
     },
     projects: {
       sectionTitle: 'Projetos & Cases de Engenharia',
-      sectionSubtitle: 'Sistemas em produção e aplicações autorais com foco em performance e UI reativa.',
+      sectionSubtitle: 'Produtos que eu construí de ponta a ponta e cases das empresas onde trabalhei. Clique para ver a explicação e o vídeo.',
       categories: {
         all: 'Todos',
         frontend: 'Frontend',
@@ -500,6 +536,8 @@ export const uiLabels: Record<Language, UILabels> = {
       modalDeliverables: 'Principais Entregas & Arquitetura',
       modalTechStack: 'Tecnologias Utilizadas',
       modalRepoButton: 'Ver no GitHub',
+      modalLiveButton: 'Abrir o site',
+      modalVideoTitle: 'Demonstração em vídeo',
       modalEnterpriseNote: 'Case corporativo em produção (código proprietário)',
       closeModal: 'Fechar detalhes do projeto',
     },
@@ -563,7 +601,7 @@ export const uiLabels: Record<Language, UILabels> = {
     },
     projects: {
       sectionTitle: 'Projects & Engineering Cases',
-      sectionSubtitle: 'Production systems and crafted web apps focused on performance and reactive UI.',
+      sectionSubtitle: 'Products I built end to end, plus cases from the companies I worked at. Click one to see how it works and watch the demo.',
       categories: {
         all: 'All',
         frontend: 'Frontend',
@@ -578,6 +616,8 @@ export const uiLabels: Record<Language, UILabels> = {
       modalDeliverables: 'Key Deliverables & Architecture',
       modalTechStack: 'Tech Stack',
       modalRepoButton: 'View on GitHub',
+      modalLiveButton: 'Open live site',
+      modalVideoTitle: 'Video walkthrough',
       modalEnterpriseNote: 'Production enterprise case study (proprietary codebase)',
       closeModal: 'Close project details',
     },

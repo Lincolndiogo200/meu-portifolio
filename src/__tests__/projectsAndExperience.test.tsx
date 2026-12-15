@@ -42,7 +42,7 @@ describe('ProjectsSection', () => {
     expect(
       screen.getByText(/Plataforma White-Label & AI Backoffice Chatbot/i)
     ).toBeInTheDocument();
-    expect(screen.getByText(/Strategy & Monte Carlo Analytics Engine/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trickle — Controle Financeiro Pessoal/i)).toBeInTheDocument();
     expect(
       screen.queryByText(/AquaProduce — Plataforma Institucional/i)
     ).not.toBeInTheDocument();
@@ -55,6 +55,12 @@ describe('ProjectsSection', () => {
     // Escape closes modal
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    // Own products show their status, explanation, live link and demo video
+    fireEvent.click(screen.getByText(/Trickle — Controle Financeiro Pessoal/i));
+    expect(screen.getByRole('dialog')).toHaveTextContent('Open Finance');
+    expect(screen.getByTestId('project-video')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
 
     // Rerender with activeSkill = 'C#'
     rerender(
@@ -126,5 +132,50 @@ describe('ExperienceTimeline & ContactFooter', () => {
 
     const cvLink = screen.getByRole('link', { name: /Baixar CV|Download CV/i });
     expect(cvLink).toHaveAttribute('href', expect.stringContaining('.pdf'));
+  });
+});
+
+describe('Real products', () => {
+  it('lists MoveFácil, Agendê and Trickle first, with a live link for MoveFácil', () => {
+    render(
+      <PreferencesProvider>
+        <ProjectsSection
+          isLoading={false}
+          activeCategory="all"
+          activeSkill={null}
+          onSelectCategory={vi.fn()}
+          onClearSkill={vi.fn()}
+          onResetAll={vi.fn()}
+        />
+      </PreferencesProvider>
+    );
+
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(titles.slice(0, 3)).toEqual([
+      'MoveFácil — Gestão de Encomendas Intermunicipais',
+      'Agendê — SaaS de Agendamentos White-Label',
+      'Trickle — Controle Financeiro Pessoal',
+    ]);
+    expect(screen.getByText('Em uso por clientes reais')).toBeInTheDocument();
+    expect(screen.queryByText(/Planify|Monte Carlo|Meu Funcionário/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByText(/MoveFácil — Gestão de Encomendas/i));
+    expect(screen.getByRole('link', { name: /Abrir o site/i })).toHaveAttribute(
+      'href',
+      'https://www.movefacil.com'
+    );
+  });
+});
+
+describe('getVideoEmbedUrl', () => {
+  it('turns share links into embeds and leaves local files alone', async () => {
+    const { getVideoEmbedUrl } = await import('../components/ui/ProjectVideo');
+    expect(getVideoEmbedUrl('https://youtu.be/abc123XYZ')).toBe(
+      'https://www.youtube-nocookie.com/embed/abc123XYZ?rel=0'
+    );
+    expect(getVideoEmbedUrl('https://www.loom.com/share/0f1e2d')).toBe(
+      'https://www.loom.com/embed/0f1e2d'
+    );
+    expect(getVideoEmbedUrl('videos/movefacil.mp4')).toBeNull();
   });
 });

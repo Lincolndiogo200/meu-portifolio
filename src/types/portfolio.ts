@@ -60,6 +60,17 @@ export interface PortfolioProject {
   repoUrl?: string;
   liveUrl?: string;
   isEnterpriseCase?: boolean;
+  /** Short status shown on the card, e.g. "Em produção · clientes reais" */
+  status?: LocalizedText;
+  statusTone?: 'live' | 'building' | 'personal';
+  /** Own products are highlighted first in the grid */
+  isFeatured?: boolean;
+  /**
+   * Demo video. Either a file in /public (e.g. "videos/movefacil.mp4")
+   * or a YouTube / Loom / Google Drive link. Hidden when the file is missing.
+   */
+  videoUrl?: string;
+  videoPoster?: string;
 }
 
 export interface ExperienceItem {
@@ -117,6 +128,8 @@ export interface UILabels {
     modalDeliverables: string;
     modalTechStack: string;
     modalRepoButton: string;
+    modalLiveButton: string;
+    modalVideoTitle: string;
     modalEnterpriseNote: string;
     closeModal: string;
   };

@@ -13,6 +13,7 @@ import {
 import { LoadingScreen } from '../ui/LoadingScreen';
 import { CameraScrollRig } from './CameraScrollRig';
 import { RoomEnvironment3D } from './RoomEnvironment3D';
+import { portalProgress } from './portalProgress';
 
 export interface Workspace3DPortalHandle {
   enterMonitor: (targetSectionId?: string) => void;
@@ -78,7 +79,13 @@ export const Workspace3DPortal = React.forwardRef<
   const copy = PORTAL_COPY[language];
   const isDark = theme === 'dark';
 
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrollProgress, setScrollProgressState] = useState(0);
+  const setScrollProgress = React.useCallback((value: number) => {
+    portalProgress.current = value;
+    setScrollProgressState(value);
+  }, []);
+  // Starts the zoom animation loop when it is idle (set by the effect below)
+  const kickAnimationRef = useRef<() => void>(() => {});
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
   const [hasWebGL] = useState<boolean>(() => detectWebGLSupport());
@@ -225,6 +232,7 @@ export const Workspace3DPortal = React.forwardRef<
         e.preventDefault();
         const delta = e.deltaY * 0.0018;
         targetProgressRef.current = Math.min(1, Math.max(0, targetProgressRef.current + delta));
+        kick();
       } else {
         // Once inside portfolio (zoom >= 0.98):
         // If user is at top of page and scrolls up (deltaY < 0), drive reverse zoom back to office room
@@ -236,6 +244,7 @@ export const Workspace3DPortal = React.forwardRef<
           }
           const delta = e.deltaY * 0.003;
           targetProgressRef.current = Math.min(0.96, Math.max(0, targetProgressRef.current + delta));
+          kick();
         }
       }
     };
@@ -256,6 +265,7 @@ export const Workspace3DPortal = React.forwardRef<
       if (currentProgressRef.current < 0.98) {
         if (e.cancelable) e.preventDefault();
         targetProgressRef.current = Math.min(1, Math.max(0, targetProgressRef.current + deltaY));
+        kick();
       } else {
         // In portfolio: if user pulls down at top of page, reverse zoom back to office room
         const isAtTop = (window.scrollY || document.documentElement.scrollTop || 0) <= 2;
@@ -265,6 +275,7 @@ export const Workspace3DPortal = React.forwardRef<
             window.scrollTo({ top: 0, behavior: 'instant' });
           }
           targetProgressRef.current = Math.min(0.96, Math.max(0, targetProgressRef.current + deltaY * 1.5));
+          kick();
         }
       }
     };
@@ -284,6 +295,16 @@ export const Workspace3DPortal = React.forwardRef<
 
     let rafId: number | null = null;
     let lastTime = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    let lastOverflowLocked: boolean | null = null;
+
+    const kick = () => {
+      if (isJsdom || rafId !== null || typeof window.requestAnimationFrame === 'undefined') {
+        return;
+      }
+      lastTime = performance.now();
+      rafId = window.requestAnimationFrame(animate);
+    };
+    kickAnimationRef.current = kick;
 
     const animate = (now: number) => {
       const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.1);
@@ -306,25 +327,32 @@ export const Workspace3DPortal = React.forwardRef<
       const next = MathUtils.damp(prev, target, 14, dt);
       const settled = Math.abs(next - target) < 0.0005 ? target : next;
       currentProgressRef.current = settled;
+      // 3D scene reads this every frame without React re-renders
+      portalProgress.current = settled;
 
       // Quantized update threshold prevents 120Hz React state thrashing
-      setScrollProgress((p) => (Math.abs(p - settled) > 0.002 ? settled : p));
+      setScrollProgressState((p) =>
+        Math.abs(p - settled) > 0.002 || (settled === target && p !== settled) ? settled : p
+      );
 
-      // Lock scroll while in 3D overview, unlock once arrived inside monitor
-      if (!isJsdom && typeof document !== 'undefined') {
-        if (settled >= 0.98) {
-          document.body.style.overflow = '';
-        } else {
-          document.body.style.overflow = 'hidden';
-        }
+      // Lock scroll while in 3D overview, unlock once arrived inside monitor.
+      // Only touch the body style when the state flips, so other locks (e.g. the
+      // project modal) are not overwritten on every frame.
+      const shouldLock = settled < 0.98;
+      if (shouldLock !== lastOverflowLocked) {
+        lastOverflowLocked = shouldLock;
+        document.body.style.overflow = shouldLock ? 'hidden' : '';
       }
 
+      // Go idle once the zoom has settled; wheel/touch input wakes the loop up again
+      if (settled === target) {
+        rafId = null;
+        return;
+      }
       rafId = window.requestAnimationFrame(animate);
     };
 
-    if (!isJsdom && typeof window.requestAnimationFrame !== 'undefined') {
-      rafId = window.requestAnimationFrame(animate);
-    }
+    kick();
 
     window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
@@ -335,6 +363,7 @@ export const Workspace3DPortal = React.forwardRef<
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
+      kickAnimationRef.current = () => {};
       window.removeEventListener('wheel', handleWheel);
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
@@ -346,6 +375,9 @@ export const Workspace3DPortal = React.forwardRef<
   }, []);
 
   const transition = computePortalTransitionState(scrollProgress);
+  // Once the camera is inside the monitor the scene is fully transparent:
+  // stop rendering WebGL so scrolling the portfolio stays smooth.
+  const isSceneHidden = transition.isInsideMonitor && transition.canvasOpacity <= 0.001;
 
   useEffect(() => {
     if (onPortalStateChange) {
@@ -402,6 +434,7 @@ export const Workspace3DPortal = React.forwardRef<
       onPortalStateChange(false);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    kickAnimationRef.current();
   };
 
   return (
@@ -421,6 +454,7 @@ export const Workspace3DPortal = React.forwardRef<
         data-portal-state={transition.isInsideMonitor ? 'inside-monitor' : 'room-overview'}
         style={{
           opacity: transition.canvasOpacity,
+          visibility: isSceneHidden ? 'hidden' : 'visible',
           pointerEvents: !transition.isInsideMonitor && transition.canvasOpacity > 0.05 ? 'auto' : 'none',
         }}
         className="fixed inset-0 z-30 h-screen w-full select-none overflow-hidden bg-[#e9e3d8] dark:bg-[#181a20] transition-opacity duration-300"
@@ -433,6 +467,7 @@ export const Workspace3DPortal = React.forwardRef<
           >
             {hasWebGL ? (
               <Canvas
+                frameloop={isSceneHidden ? 'never' : 'always'}
                 dpr={[1, 1.5]}
                 gl={{
                   powerPreference: 'high-performance',
@@ -450,10 +485,9 @@ export const Workspace3DPortal = React.forwardRef<
                 <ambientLight intensity={1.5} />
                 <directionalLight position={[5, 8, 5]} intensity={1.8} />
                 <directionalLight position={[-4, 4, -3]} intensity={0.8} />
-                <CameraScrollRig scrollProgress={scrollProgress} />
+                <CameraScrollRig />
                 <Suspense fallback={null}>
                   <RoomEnvironment3D
-                    scrollProgress={scrollProgress}
                     isDark={isDark}
                     onLoaded={handleRoomLoaded}
                   />

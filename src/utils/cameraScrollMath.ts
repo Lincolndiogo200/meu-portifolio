@@ -71,9 +71,11 @@ export function computeCameraPose(
   const t = easeInOutCubic(clampedProgress);
 
   // 1. Base camera pose from scroll interpolation
+  // Arc the camera up mid-zoom so it flies over Lincoln's head instead of through it
+  const arcLift = Math.sin(Math.PI * t) * 0.9;
   const basePosition: Vec3Tuple = [
     lerpNumber(ROOM_INITIAL_POSITION[0], MONITOR_TARGET_POSITION[0], t),
-    lerpNumber(ROOM_INITIAL_POSITION[1], MONITOR_TARGET_POSITION[1], t),
+    lerpNumber(ROOM_INITIAL_POSITION[1], MONITOR_TARGET_POSITION[1], t) + arcLift,
     lerpNumber(ROOM_INITIAL_POSITION[2], MONITOR_TARGET_POSITION[2], t),
   ];
 
@@ -106,9 +108,10 @@ export function computeCameraPose(
 
 export function computeRoomTransform(progress: number): RoomTransformState {
   const p = clamp(progress, 0, 1);
-  const slideProgress = easeInOutCubic(clamp(p / 0.75, 0, 1));
-  const chairSlideOffset = slideProgress * 1.8;
-  const chairRotationY = -slideProgress * 0.45;
+  // Lincoln stays seated at the desk during the zoom. Sliding the chair back used to
+  // push his arms and legs through the desk and put his head in front of the camera.
+  const chairSlideOffset = 0;
+  const chairRotationY = 0;
 
   return {
     roomPosition: [2.0, 0, 0],
@@ -127,10 +130,11 @@ export function computePortalTransitionState(progress: number): PortalTransition
   const hudOpacity = clamp(1 - p / 0.20, 0, 1);
   // Screen overlay box only fades in when camera reaches monitor screen (p > 0.72)
   const screenOverlayOpacity = clamp((p - 0.72) / 0.22, 0, 1);
-  // 3D scene smoothly crossfades into the portfolio between 0.88 and 1.0
-  const canvasOpacity = clamp(1 - (p - 0.88) / 0.12, 0, 1);
+  // 3D scene fades out between 0.82 and 0.94. The portfolio only appears after the
+  // scene is fully gone, so the monitor preview and the real page never overlap.
+  const canvasOpacity = clamp(1 - (p - 0.82) / 0.12, 0, 1);
   const monitorZoomScale = 1 + easeInOutCubic(p) * 1.85;
-  const isInsideMonitor = p >= 0.85;
+  const isInsideMonitor = p >= 0.94;
 
   return {
     progress: p,

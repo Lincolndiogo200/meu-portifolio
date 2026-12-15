@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, CheckCircle2, Lock, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Globe, Lock, X } from 'lucide-react';
 import { usePreferences } from '../../context/PreferencesContext';
 import { uiLabels } from '../../data/portfolioData';
 import type { PortfolioProject } from '../../types/portfolio';
 import { GitHubIcon } from '../ui/BrandIcons';
+import { ProjectVideo } from '../ui/ProjectVideo';
 
 interface ProjectModalProps {
   project: PortfolioProject | null;
@@ -70,6 +71,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </button>
         </div>
 
+        {project.videoUrl && (
+          <div className="mt-5 space-y-2">
+            <h4 className="sr-only">{labels.modalVideoTitle}</h4>
+            <ProjectVideo
+              key={project.id}
+              url={project.videoUrl}
+              poster={project.videoPoster}
+              title={`${labels.modalVideoTitle}: ${project.title[language]}`}
+            />
+          </div>
+        )}
+
         <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
           {project.description[language]}
         </p>
@@ -108,23 +121,39 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         <div className="mt-8 pt-5 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
-          {project.repoUrl ? (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-zinc-900 text-zinc-50 dark:bg-zinc-50 dark:text-zinc-950 px-4 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>{labels.modalRepoButton}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          ) : (
+          {project.liveUrl || project.repoUrl ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-sky-500 text-zinc-950 px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-sky-400 transition-colors"
+                >
+                  <Globe className="h-4 w-4" />
+                  <span>{labels.modalLiveButton}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-900 text-zinc-50 dark:bg-zinc-50 dark:text-zinc-950 px-4 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity"
+                >
+                  <GitHubIcon className="h-4 w-4" />
+                  <span>{labels.modalRepoButton}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          ) : project.isEnterpriseCase ? (
             <div className="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
               <Lock className="h-3.5 w-3.5" />
               <span>{labels.modalEnterpriseNote}</span>
             </div>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

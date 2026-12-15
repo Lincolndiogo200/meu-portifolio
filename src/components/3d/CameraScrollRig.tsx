@@ -6,20 +6,13 @@ import {
   ROOM_INITIAL_LOOKAT,
   ROOM_INITIAL_POSITION,
 } from '../../utils/cameraScrollMath';
-
-interface CameraScrollRigProps {
-  scrollProgress: number;
-}
+import { portalProgress } from './portalProgress';
 
 // Snappy responsiveness (18) eliminates sluggish double-damping delay on scroll
 const DAMP_LAMBDA = 18;
 
-export const CameraScrollRig: React.FC<CameraScrollRigProps> = ({
-  scrollProgress,
-}) => {
-  const { camera, scene } = useThree();
-  (window as any).__THREE_SCENE__ = scene;
-  (window as any).__THREE_CAMERA__ = camera;
+export const CameraScrollRig: React.FC = React.memo(() => {
+  const { camera } = useThree();
   const currentPosRef = useRef(
     new Vector3(ROOM_INITIAL_POSITION[0], ROOM_INITIAL_POSITION[1], ROOM_INITIAL_POSITION[2])
   );
@@ -59,7 +52,7 @@ export const CameraScrollRig: React.FC<CameraScrollRigProps> = ({
 
   useFrame((_, delta) => {
     const safeDelta = Math.min(delta, 0.1);
-    const pose = computeCameraPose(scrollProgress, pointerTargetRef.current);
+    const pose = computeCameraPose(portalProgress.current, pointerTargetRef.current);
 
     targetVecRef.current.set(pose.position[0], pose.position[1], pose.position[2]);
     lookAtVecRef.current.set(pose.lookAt[0], pose.lookAt[1], pose.lookAt[2]);
@@ -116,4 +109,6 @@ export const CameraScrollRig: React.FC<CameraScrollRigProps> = ({
   });
 
   return null;
-};
+});
+
+CameraScrollRig.displayName = 'CameraScrollRig';

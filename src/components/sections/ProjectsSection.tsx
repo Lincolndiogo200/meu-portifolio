@@ -18,6 +18,12 @@ interface ProjectsSectionProps {
 
 const CATEGORIES: ProjectCategory[] = ['all', 'frontend', 'fullstack', 'ai-data'];
 
+const STATUS_STYLES: Record<NonNullable<PortfolioProject['statusTone']>, string> = {
+  live: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30',
+  building: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30',
+  personal: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30',
+};
+
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   isLoading,
   activeCategory,
@@ -127,7 +133,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   setSelectedProject(project);
                 }
               }}
-              className="cursor-pointer p-6 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              className={`cursor-pointer p-6 transition-transform ${project.isFeatured ? 'ring-1 ring-sky-500/20' : ''} duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500`}
             >
               <div className="flex h-full flex-col justify-between gap-5">
                 <div className="space-y-3">
@@ -144,6 +150,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   <h3 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
                     {project.title[language]}
                   </h3>
+
+                  {project.status && (
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${STATUS_STYLES[project.statusTone ?? 'personal']}`}
+                    >
+                      <span className="relative flex h-1.5 w-1.5">
+                        {project.statusTone === 'live' && (
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                        )}
+                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-current" />
+                      </span>
+                      {project.status[language]}
+                    </span>
+                  )}
 
                   <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                     {project.summary[language]}
