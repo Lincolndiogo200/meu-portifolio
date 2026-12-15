@@ -40,9 +40,13 @@ export interface SkillGroup {
   }>;
 }
 
+export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
 export interface SpokenLanguage {
   id: string;
   name: LocalizedText;
+  /** Nível CEFR (Quadro Europeu), quando se aplica. */
+  cefr?: CefrLevel;
   level: LocalizedText;
   percentage: number;
   accent: 'emerald' | 'sky';

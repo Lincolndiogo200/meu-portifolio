@@ -124,3 +124,16 @@ describe('cameraScrollMath', () => {
     expect(settled.isSettled).toBe(true);
   });
 });
+
+describe('portrait (phone) framing', () => {
+  it('widens and re-centers the intro on phones, then matches desktop at the monitor', () => {
+    const desktopStart = computeCameraPose(0, { x: 0, y: 0 }, 16 / 10);
+    const phoneStart = computeCameraPose(0, { x: 0, y: 0 }, 390 / 844);
+    expect(phoneStart.fov).toBeGreaterThan(desktopStart.fov);
+    expect(phoneStart.lookAt[0]).toBeGreaterThan(desktopStart.lookAt[0]);
+
+    const desktopEnd = computeCameraPose(1, { x: 0, y: 0 }, 16 / 10);
+    const phoneEnd = computeCameraPose(1, { x: 0, y: 0 }, 390 / 844);
+    expect(phoneEnd).toEqual(desktopEnd);
+  });
+});

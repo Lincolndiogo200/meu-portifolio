@@ -1,4 +1,5 @@
 import type {
+  CefrLevel,
   EducationItem,
   ExperienceItem,
   HeroContent,
@@ -119,6 +120,21 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+/** Níveis do Quadro Europeu (CEFR): rótulo PT/EN e preenchimento proporcional da barra. */
+const CEFR_LEVELS: Record<CefrLevel, { pt: string; en: string; percentage: number }> = {
+  A1: { pt: 'Iniciante', en: 'Beginner', percentage: 17 },
+  A2: { pt: 'Básico', en: 'Elementary', percentage: 33 },
+  B1: { pt: 'Intermediário', en: 'Intermediate', percentage: 50 },
+  B2: { pt: 'Intermediário avançado', en: 'Upper Intermediate', percentage: 67 },
+  C1: { pt: 'Avançado', en: 'Advanced', percentage: 83 },
+  C2: { pt: 'Proficiente', en: 'Proficient', percentage: 100 },
+};
+
+function cefrLevel(cefr: CefrLevel): Pick<SpokenLanguage, 'cefr' | 'level' | 'percentage'> {
+  const { pt, en, percentage } = CEFR_LEVELS[cefr];
+  return { cefr, level: { pt: `${cefr} · ${pt}`, en: `${cefr} · ${en}` }, percentage };
+}
+
 export const spokenLanguages: SpokenLanguage[] = [
   {
     id: 'pt',
@@ -139,11 +155,8 @@ export const spokenLanguages: SpokenLanguage[] = [
       pt: 'Inglês',
       en: 'English',
     },
-    level: {
-      pt: 'Profissional',
-      en: 'Professional Working Proficiency',
-    },
-    percentage: 85,
+    // Para trocar o nível, mude só o 'B2' abaixo (ex.: 'C1'): selo e barra acompanham.
+    ...cefrLevel('B2'),
     accent: 'sky',
   },
 ];
@@ -191,7 +204,6 @@ export const portfolioProjects: PortfolioProject[] = [
       ],
     },
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Docker', 'PWA'],
-    liveUrl: 'https://www.movefacil.com',
     videoUrl: 'videos/movefacil.mp4',
   },
   {
@@ -384,6 +396,7 @@ export const portfolioProjects: PortfolioProject[] = [
       ],
     },
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'HTML5/CSS3'],
+    liveUrl: 'https://aquaproduce.com.br/',
   },
 ];
 

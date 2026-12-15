@@ -64,7 +64,7 @@ describe('HeroBento & SkillsAndLanguages', () => {
     });
   });
 
-  it('renders categorized tech skills, Português Nativo and Inglês Profissional, and triggers skill filter', () => {
+  it('renders categorized tech skills, Português Nativo and Inglês B2, and triggers skill filter', () => {
     const onSelectSkill = vi.fn();
 
     render(
@@ -77,7 +77,7 @@ describe('HeroBento & SkillsAndLanguages', () => {
     expect(screen.getByText('Português')).toBeInTheDocument();
     expect(screen.getByText('Nativo')).toBeInTheDocument();
     expect(screen.getByText('Inglês')).toBeInTheDocument();
-    expect(screen.getByText('Profissional')).toBeInTheDocument();
+    expect(screen.getByText('B2 · Intermediário avançado')).toBeInTheDocument();
 
     const reactSkillBtn = screen.getByRole('button', { name: 'React' });
     fireEvent.click(reactSkillBtn);
@@ -88,6 +88,6 @@ describe('HeroBento & SkillsAndLanguages', () => {
     expect(screen.getByText('Portuguese')).toBeInTheDocument();
     expect(screen.getByText('Native')).toBeInTheDocument();
     expect(screen.getByText('English')).toBeInTheDocument();
-    expect(screen.getByText('Professional Working Proficiency')).toBeInTheDocument();
+    expect(screen.getByText('B2 · Upper Intermediate')).toBeInTheDocument();
   });
 });

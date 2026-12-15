@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{labels.searchHint}</span>
-            <kbd className="rounded bg-white/90 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400 border border-zinc-200/70 dark:border-zinc-700/70">
+            <kbd className="hidden sm:inline rounded bg-white/90 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400 border border-zinc-200/70 dark:border-zinc-700/70">
               ⌘K
             </kbd>
           </button>

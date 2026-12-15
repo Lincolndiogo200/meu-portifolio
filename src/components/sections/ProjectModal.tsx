@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUpRight, CheckCircle2, Globe, Lock, X } from 'lucide-react';
 import { usePreferences } from '../../context/PreferencesContext';
 import { uiLabels } from '../../data/portfolioData';
@@ -36,9 +37,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   if (!project) return null;
 
-  return (
+  // Rendered on <body> so it sits above every fixed control (navbar, back-to-3D button)
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/75 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-zinc-950/75 backdrop-blur-sm p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -46,7 +48,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         aria-modal="true"
         aria-labelledby={`modal-title-${project.id}`}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-2xl animate-fadeIn max-h-[88vh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-8 shadow-2xl animate-fadeIn max-h-[92dvh] sm:max-h-[88vh] overflow-y-auto overscroll-contain"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -157,5 +159,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
       </div>
     </div>
+,
+    document.body
   );
 };

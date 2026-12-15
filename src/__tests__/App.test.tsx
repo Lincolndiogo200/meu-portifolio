@@ -28,7 +28,7 @@ describe('App End-to-End Portfolio Experience', () => {
     expect(screen.getByText('Português')).toBeInTheDocument();
     expect(screen.getByText('Nativo')).toBeInTheDocument();
     expect(screen.getByText('Inglês')).toBeInTheDocument();
-    expect(screen.getByText('Profissional')).toBeInTheDocument();
+    expect(screen.getByText('B2 · Intermediário avançado')).toBeInTheDocument();
   });
 
   it('triggers reactive Skeleton shimmer when filtering projects via skill badge', () => {
@@ -91,7 +91,7 @@ describe('App End-to-End Portfolio Experience', () => {
     expect(
       screen.getByText(/Software Engineer \(Frontend\) @ Single Software/i)
     ).toBeInTheDocument();
-    expect(screen.getByText('Professional Working Proficiency')).toBeInTheDocument();
+    expect(screen.getByText('B2 · Upper Intermediate')).toBeInTheDocument();
   });
 
   it('navigates into portfolio when clicking a navbar section link from the 3D room overview', () => {

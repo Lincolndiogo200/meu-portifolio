@@ -12,7 +12,7 @@ import { portalProgress } from './portalProgress';
 const DAMP_LAMBDA = 18;
 
 export const CameraScrollRig: React.FC = React.memo(() => {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const currentPosRef = useRef(
     new Vector3(ROOM_INITIAL_POSITION[0], ROOM_INITIAL_POSITION[1], ROOM_INITIAL_POSITION[2])
   );
@@ -52,7 +52,11 @@ export const CameraScrollRig: React.FC = React.memo(() => {
 
   useFrame((_, delta) => {
     const safeDelta = Math.min(delta, 0.1);
-    const pose = computeCameraPose(portalProgress.current, pointerTargetRef.current);
+    const pose = computeCameraPose(
+      portalProgress.current,
+      pointerTargetRef.current,
+      size.height > 0 ? size.width / size.height : 16 / 10
+    );
 
     targetVecRef.current.set(pose.position[0], pose.position[1], pose.position[2]);
     lookAtVecRef.current.set(pose.lookAt[0], pose.lookAt[1], pose.lookAt[2]);

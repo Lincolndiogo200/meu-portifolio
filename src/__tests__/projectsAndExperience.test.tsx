@@ -136,7 +136,7 @@ describe('ExperienceTimeline & ContactFooter', () => {
 });
 
 describe('Real products', () => {
-  it('lists MoveFácil, Agendê and Trickle first, with a live link for MoveFácil', () => {
+  it('lists MoveFácil, Agendê and Trickle first, with a live link for AquaProduce', () => {
     render(
       <PreferencesProvider>
         <ProjectsSection
@@ -160,9 +160,13 @@ describe('Real products', () => {
     expect(screen.queryByText(/Planify|Monte Carlo|Meu Funcionário/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByText(/MoveFácil — Gestão de Encomendas/i));
+    expect(screen.queryByRole('link', { name: /Abrir o site/i })).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+
+    fireEvent.click(screen.getByText(/AquaProduce — Plataforma Institucional/i));
     expect(screen.getByRole('link', { name: /Abrir o site/i })).toHaveAttribute(
       'href',
-      'https://www.movefacil.com'
+      'https://aquaproduce.com.br/'
     );
   });
 });
@@ -177,5 +181,16 @@ describe('getVideoEmbedUrl', () => {
       'https://www.loom.com/embed/0f1e2d'
     );
     expect(getVideoEmbedUrl('videos/movefacil.mp4')).toBeNull();
+  });
+});
+
+describe('Spoken languages', () => {
+  it('shows English as a CEFR level with a proportional bar', async () => {
+    const { spokenLanguages } = await import('../data/portfolioData');
+    const english = spokenLanguages.find((l) => l.id === 'en');
+    expect(english?.cefr).toBe('B2');
+    expect(english?.level.pt).toBe('B2 · Intermediário avançado');
+    expect(english?.level.en).toBe('B2 · Upper Intermediate');
+    expect(english?.percentage).toBe(67);
   });
 });

@@ -63,9 +63,24 @@ export function calculateScrollProgress(scrollY: number, runwayHeight: number): 
   return clamp(scrollY / runwayHeight, 0, 1);
 }
 
+// Portrait screens (phones) see a much narrower slice of the room. These knobs pull the
+// camera back, widen the lens and re-center on Lincoln at the start of the intro, then
+// blend back to the desktop path as the camera reaches the monitor.
+export const MOBILE_FRAMING: { fovBoost: number; lookAtShift: Vec3Tuple; positionShift: Vec3Tuple } = {
+  fovBoost: 18,
+  lookAtShift: [3.2, -0.6, 0],
+  positionShift: [2.2, 0.4, 2.5],
+};
+
+/** 0 on landscape screens, 1 on narrow portrait phones (aspect <= 0.5). */
+export function portraitAmount(aspect: number): number {
+  return clamp((1 - aspect) / 0.5, 0, 1);
+}
+
 export function computeCameraPose(
   progress: number,
-  pointer: { x: number; y: number } = { x: 0, y: 0 }
+  pointer: { x: number; y: number } = { x: 0, y: 0 },
+  aspect = 16 / 10
 ): CameraPose {
   const clampedProgress = clamp(progress, 0, 1);
   const t = easeInOutCubic(clampedProgress);
@@ -86,7 +101,13 @@ export function computeCameraPose(
     lerpNumber(ROOM_INITIAL_LOOKAT[2], MONITOR_TARGET_LOOKAT[2], t),
   ];
 
-  const fov = lerpNumber(38, 28, t);
+  // Portrait framing fades out as the zoom progresses (gone by the time we reach the monitor)
+  const mobile = portraitAmount(aspect) * (1 - t);
+  const fov = lerpNumber(38, 28, t) + MOBILE_FRAMING.fovBoost * mobile;
+  for (let i = 0; i < 3; i++) {
+    lookAt[i] += MOBILE_FRAMING.lookAtShift[i] * mobile;
+    basePosition[i] += MOBILE_FRAMING.positionShift[i] * mobile;
+  }
 
   // 2. The pointer effect MUST NOT move the camera during zoom (user requirement):
   // "o movimento do ponteiro NÃO pode mexer na câmera durante o zoom"
